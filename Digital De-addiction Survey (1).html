@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e1b4b">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" type="image/png" href="college_logo.png">
+    <link rel="apple-touch-icon" href="college_logo.png">
+    <title>NSS Units 30 & 63 Digital De-addiction Survey | MG College Iritty</title>
+
+    <!-- Fonts (Gracefully falls back to system fonts when offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- 100% Pure Custom CSS — Mindful Indigo, Warm Sandstone & Botanical Teal Theme -->
+    <style>
+        :root {
+            /* New Brand Palette: Mindful Indigo & Sunset Coral */
+            --indigo-deep: #1e1b4b;
+            --indigo-primary: #4338ca;
+            --indigo-mid: #4f46e5;
+            --indigo-soft: #eef2ff;
+            --violet-accent: #7c3aed;
+            --violet-soft: #f3e8ff;
+            --teal-primary: #0d9488;
+            --teal-soft: #ccfbf1;
+            --coral-primary: #ea580c;
+            --coral-soft: #ffedd5;
+            --crimson-primary: #be123c;
+            --crimson-soft: #ffe4e6;
+            --gold-accent: #f59e0b;
+
+            /* Warm Alabaster Surfaces */
+            --bg-sand: #faf8f5;
+            --ink-dark: #18181b;
+            --ink-body: #3f3f46;
+            --ink-muted: #71717a;
+            --line-soft: #e4e4e7;
+            --card-surface: rgba(255, 255, 255, 0.92);
+
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-sand);
+            color: var(--ink-dark);
+            overflow: hidden;
+            overscroll-behavior-y: contain;
+        }
+
+        /* Prevent iOS auto-zoom on input focus */
+        input, select, textarea {
+            font-size: 16px !important;
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ==================== AMBIENT ANIMATED MESH BACKGROUND ==================== */
+        .ambient-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: radial-gradient(circle at 12% 10%, #ede9fe 0%, transparent 45%),
+                        radial-gradient(circle at 88% 22%, #ffedd5 0%, transparent 42%),
+                        radial-gradient(circle at 50% 90%, #ccfbf1 0%, transparent 48%),
+                        #faf8f5;
+        }
+
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(48px);
+            opacity: 0.55;
+            animation: floatOrb 14s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 240px;
+            height: 240px;
+            background: #c7d2fe;
+            top: -50px;
+            left: -40px;
+        }
+
+        .orb-2 {
+            width: 220px;
+            height: 220px;
+            background: #fed7aa;
+            top: 32%;
+            right: -60px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 260px;
+            height: 260px;
+            background: #99f6e4;
+            bottom: -60px;
+            left: 15%;
+            animation-delay: -9s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(22px, -28px) scale(1.08); }
+        }
+
+        /* ==================== SPLASH SCREEN ==================== */
+        #splash-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            background: linear-gradient(155deg, #1e1b4b 0%, #312e81 52%, #581c87 100%);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            text-align: center;
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s;
+        }
+
+        #splash-loader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-emblem-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .splash-logo-box {
+            width: 72px;
+            height: 72px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .splash-logo-box.nss-accent {
+            border: 3px solid #fbbf24;
+        }
+
+        .splash-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .splash-heading {
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -0.4px;
+            background: linear-gradient(90deg, #ffffff, #fde68a, #a5f3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .splash-tag {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2.2px;
+            padding: 4px 14px;
+            border-radius: 99px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .splash-sub {
+            font-size: 11px;
+            font-weight: 700;
+            color: #c7d2fe;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .pulse-loader {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pulse-loader span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #fbbf24;
+            animation: bounceDot 0.9s infinite ease-in-out alternate;
+        }
+
+        .pulse-loader span:nth-child(2) { background: #38bdf8; animation-delay: 0.2s; }
+        .pulse-loader span:nth-child(3) { background: #34d399; animation-delay: 0.4s; }
+
+        @keyframes bounceDot {
+            from { transform: translateY(0) scale(0.85); opacity: 0.5; }
+            to { transform: translateY(-9px) scale(1.15); opacity: 1; }
+        }
+
+        /* ==================== APP SHELL & TOP BAR ==================== */
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .top-bar {
+            flex-shrink: 0;
+            background: rgba(250, 248, 245, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(67, 56, 202, 0.1);
+            padding-top: calc(var(--safe-top) + 6px);
+            z-index: 40;
+        }
+
+        .top-bar-inner {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 8px 16px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #ffffff;
+            padding: 3px;
+            border: 1px solid var(--line-soft);
+            box-shadow: 0 3px 10px rgba(30, 27, 75, 0.08);
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .brand-logo.nss-ring {
+            border: 2px solid var(--gold-accent);
+        }
+
+        .brand-titles h1 {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--indigo-deep);
+            line-height: 1.15;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-titles p {
+            font-size: 9.5px;
+            font-weight: 800;
+            color: var(--indigo-primary);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .sync-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: var(--teal-soft);
+            color: #0f766e;
+            border: 1px solid #99f6e4;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.15s ease;
+        }
+
+        .sync-chip:active { transform: scale(0.94); }
+        .sync-chip.offline {
+            background: var(--coral-soft);
+            color: #9a3412;
+            border-color: #fed7aa;
+        }
+
+        .sync-pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--teal-primary);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.22);
+        }
+
+        .sync-chip.offline .sync-pulse {
+            background: var(--coral-primary);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.22);
+        }
+
+        .offline-strip {
+            background: linear-gradient(90deg, #f59e0b, #ea580c);
+            color: #ffffff;
+            padding: 7px 16px;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .offline-strip button {
+            background: #1e1b4b;
+            color: #ffffff;
+            border: none;
+            padding: 4px 11px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* ==================== SCROLL AREA & ANIMATIONS ==================== */
+        .main-viewport {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 14px 14px 104px;
+        }
+
+        .view-stage {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .view-stage > * {
+            animation: cardReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        .view-stage > *:nth-child(1) { animation-delay: 0.02s; }
+        .view-stage > *:nth-child(2) { animation-delay: 0.06s; }
+        .view-stage > *:nth-child(3) { animation-delay: 0.10s; }
+        .view-stage > *:nth-child(4) { animation-delay: 0.14s; }
+        .view-stage > *:nth-child(5) { animation-delay: 0.18s; }
+        .view-stage > *:nth-child(6) { animation-delay: 0.22s; }
+
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.82); opacity: 0; }
+            70% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ==================== NEW GRAPHICAL HERO & SURFACE CARDS ==================== */
+        .surface-card {
+            background: var(--card-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 26px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 28px -6px rgba(30, 27, 75, 0.07), 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+
+        .aurora-hero {
+            background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 46%, #6d28d9 82%, #9d174d 100%);
+            color: #ffffff;
+            border-radius: 30px;
+            padding: 22px 20px;
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 18px 36px -8px rgba(49, 46, 129, 0.38);
+        }
+
+        .hero-wave-svg {
+            position: absolute;
+            right: -10px;
+            bottom: -6px;
+            width: 220px;
+            height: 110px;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .hero-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 18px;
+        }
+
+        .camp-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #fde68a;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 99px;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        .hero-count {
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 1;
+            margin-top: 10px;
+            letter-spacing: -1px;
+        }
+
+        .hero-caption {
+            font-size: 12px;
+            font-weight: 600;
+            color: #e0e7ff;
+            margin-top: 4px;
+        }
+
+        .share-circle-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            color: #5eead4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.2s;
+        }
+
+        .share-circle-btn:active {
+            transform: scale(0.9);
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .hero-stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-stat-tile {
+            background: rgba(15, 23, 42, 0.26);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 12px 8px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-stat-num {
+            font-size: 21px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .hero-stat-name {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #c7d2fe;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+
+        /* Launch Survey Action Card */
+        .launch-survey-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-radius: 24px;
+            border: none;
+            background: linear-gradient(135deg, #ea580c 0%, #db2777 100%);
+            color: #ffffff;
+            margin-bottom: 14px;
+            cursor: pointer;
+            box-shadow: 0 14px 28px -6px rgba(234, 88, 12, 0.38);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .launch-survey-btn:active {
+            transform: scale(0.975);
+        }
+
+        .launch-badge-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ==================== SVG RADIAL GAUGE & ANALYTICS ==================== */
+        .card-eyebrow {
+            font-size: 11px;
+            font-weight: 900;
+            color: var(--indigo-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .gauge-layout {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .svg-gauge-wrap {
+            position: relative;
+            width: 114px;
+            height: 114px;
+            flex-shrink: 0;
+        }
+
+        .svg-gauge-wrap svg {
+            width: 114px;
+            height: 114px;
+            transform: rotate(-90deg);
+        }
+
+        .gauge-bg-ring {
+            fill: none;
+            stroke: #e4e4e7;
+            stroke-width: 11;
+        }
+
+        .gauge-seg {
+            fill: none;
+            stroke-width: 11;
+            stroke-linecap: butt;
+            transition: stroke-dasharray 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .gauge-center-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .gauge-score-big {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--indigo-deep);
+            line-height: 1;
+        }
+
+        .gauge-score-sub {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .gauge-legend-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .g-legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink-body);
+            background: #f8fafc;
+            padding: 7px 11px;
+            border-radius: 12px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .g-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        /* Insight Feed Items */
+        .insight-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .insight-card-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 12px 13px;
+            border-radius: 18px;
+            background: #fafafa;
+            border: 1px solid var(--line-soft);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ink-body);
+            line-height: 1.45;
+        }
+
+        .insight-glyph {
+            width: 28px;
+            height: 28px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        /* 2x2 Bento KPI Grid */
+        .bento-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .bento-tile {
+            border-radius: 20px;
+            padding: 14px;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-indigo { background: var(--indigo-soft); border-color: #c7d2fe; }
+        .bento-violet { background: var(--violet-soft); border-color: #e9d5ff; }
+        .bento-crimson { background: var(--crimson-soft); border-color: #fecdd3; }
+        .bento-coral { background: var(--coral-soft); border-color: #fed7aa; }
+
+        .bento-kicker {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .bento-num {
+            font-size: 24px;
+            font-weight: 900;
+            margin-top: 4px;
+            line-height: 1.1;
+        }
+
+        .bento-note {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--ink-muted);
+            margin-top: 3px;
+        }
+
+        /* Animated Progress Bars */
+        .metric-bar-row {
+            margin-bottom: 13px;
+        }
+
+        .metric-bar-row:last-child { margin-bottom: 0; }
+
+        .metric-bar-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink-body);
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+
+        .metric-track {
+            width: 100%;
+            height: 10px;
+            background: #e4e4e7;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .metric-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        /* Ward Chips Grid */
+        .ward-chip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .ward-pill-card {
+            background: #fafafa;
+            border: 1px solid var(--line-soft);
+            border-radius: 15px;
+            padding: 10px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        /* ==================== SURVEY FORM & STEP PILLS ==================== */
+        .survey-banner {
+            background: linear-gradient(135deg, #eef2ff 0%, #f3e8ff 50%, #ffedd5 100%);
+            border: 1px solid #c7d2fe;
+            border-radius: 24px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .step-jump-strip {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+
+        .step-jump-strip::-webkit-scrollbar { display: none; }
+
+        .jump-pill {
+            flex-shrink: 0;
+            background: #ffffff;
+            border: 1px solid var(--line-soft);
+            color: var(--ink-body);
+            padding: 7px 12px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .jump-pill:active {
+            background: var(--indigo-primary);
+            color: #ffffff;
+            border-color: var(--indigo-primary);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        .step-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--indigo-primary), var(--violet-accent));
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+        }
+
+        .section-title { font-size: 15.5px; font-weight: 900; color: var(--indigo-deep); }
+        .section-desc { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .field-wrap { margin-bottom: 15px; }
+        .field-wrap:last-child { margin-bottom: 0; }
+
+        .q-label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin-bottom: 7px;
+            line-height: 1.45;
+        }
+
+        .star-req { color: var(--crimson-primary); }
+
+        .text-control {
+            width: 100%;
+            padding: 12px 14px;
+            background: #fafafa;
+            border: 1.5px solid #d4d4d8;
+            border-radius: 15px;
+            color: var(--ink-dark);
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .text-control:focus {
+            background: #ffffff;
+            border-color: var(--indigo-primary);
+            box-shadow: 0 0 0 3.5px rgba(79, 70, 229, 0.14);
+        }
+
+        .text-locked {
+            background: var(--indigo-soft);
+            color: var(--indigo-deep);
+            font-weight: 800;
+            border-color: #c7d2fe;
+            cursor: not-allowed;
+        }
+
+        /* GPS Radar Card */
+        .gps-box {
+            background: var(--indigo-soft);
+            border: 1.5px solid #c7d2fe;
+            border-radius: 18px;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .gps-box.tagged {
+            background: var(--teal-soft);
+            border-color: #5eead4;
+        }
+
+        .radar-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--coral-primary);
+            animation: radarPulse 1.1s infinite;
+        }
+
+        @keyframes radarPulse {
+            0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.6); }
+            70% { box-shadow: 0 0 0 9px rgba(234, 88, 12, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
+        }
+
+        .gps-info-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 9px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #115e59;
+            flex-wrap: wrap;
+        }
+
+        .map-anchor {
+            color: var(--indigo-primary);
+            text-decoration: underline;
+            font-weight: 800;
+        }
+
+        /* Interactive Selection Tiles */
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+            gap: 8px;
+        }
+
+        .choice-tile {
+            position: relative;
+            cursor: pointer;
+            display: block;
+        }
+
+        .choice-tile input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .choice-face {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-align: center;
+            min-height: 48px;
+            padding: 10px 11px;
+            background: #fafafa;
+            border: 1.5px solid #d4d4d8;
+            border-radius: 15px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink-body);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+        }
+
+        .choice-tick {
+            display: none;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: var(--indigo-primary);
+            color: #ffffff;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+            animation: popIn 0.25s ease;
+        }
+
+        .choice-tile input:checked + .choice-face {
+            background: var(--indigo-soft);
+            border-color: var(--indigo-primary);
+            color: var(--indigo-deep);
+            box-shadow: 0 6px 14px rgba(67, 56, 202, 0.14);
+            transform: scale(0.98);
+        }
+
+        .choice-tile input:checked + .choice-face .choice-tick {
+            display: flex;
+        }
+
+        .child-zone {
+            background: #f5f3ff;
+            border: 1.5px dashed #c4b5fd;
+            border-radius: 20px;
+            padding: 14px;
+            transition: opacity 0.25s ease;
+        }
+
+        /* Live Risk Meter Card */
+        .risk-meter-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 15px 16px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #fafafa, #f4f4f5);
+            border: 1.5px solid var(--line-soft);
+            margin-bottom: 16px;
+        }
+
+        .risk-tag {
+            padding: 7px 14px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .tag-low { background: var(--teal-soft); color: #0f766e; }
+        .tag-mod { background: var(--coral-soft); color: #9a3412; }
+        .tag-high { background: var(--crimson-soft); color: #9f1239; }
+
+        /* Action Buttons */
+        .action-btn {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 18px;
+            border-radius: 20px;
+            border: none;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+        }
+
+        .action-btn:active { transform: scale(0.97); }
+        .action-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .btn-indigo-grad {
+            background: linear-gradient(135deg, var(--indigo-primary) 0%, var(--violet-accent) 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.42);
+        }
+
+        .btn-outline-indigo {
+            background: #ffffff;
+            color: var(--indigo-primary);
+            border: 1.5px solid #c7d2fe;
+            padding: 11px 14px;
+            font-size: 13px;
+        }
+
+        .btn-muted {
+            background: #e4e4e7;
+            color: var(--ink-dark);
+            padding: 11px 14px;
+            font-size: 13px;
+        }
+
+        .btn-del-pill {
+            background: var(--crimson-soft);
+            color: var(--crimson-primary);
+            border: none;
+            padding: 6px 11px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* ==================== ADMIN TABLE ==================== */
+        .data-table-box {
+            overflow-x: auto;
+            border: 1px solid var(--line-soft);
+            border-radius: 18px;
+            background: #ffffff;
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+        th, td { padding: 11px 12px; border-bottom: 1px solid #f4f4f5; white-space: nowrap; }
+        th { background: #fafafa; font-size: 10.5px; font-weight: 900; text-transform: uppercase; color: var(--ink-muted); letter-spacing: 0.4px; }
+
+        /* ==================== FLOATING DOCK NAVIGATION ==================== */
+        .floating-dock-wrap {
+            position: fixed;
+            bottom: calc(var(--safe-bottom) + 12px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 440px;
+            z-index: 50;
+        }
+
+        .floating-dock {
+            background: rgba(30, 27, 75, 0.94);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 99px;
+            padding: 6px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            box-shadow: 0 16px 34px rgba(30, 27, 75, 0.34);
+        }
+
+        .dock-tab {
+            background: transparent;
+            border: none;
+            border-radius: 99px;
+            padding: 9px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            color: #a5b4fc;
+            font-size: 10.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .dock-tab svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.24s ease;
+        }
+
+        .dock-tab.active {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.45);
+        }
+
+        .dock-tab.active svg {
+            transform: scale(1.1);
+        }
+
+        /* ==================== MODALS & TOAST ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(24, 24, 27, 0.62);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 360px;
+            border-radius: 30px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(24, 24, 27, 0.32);
+            animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-emblem {
+            width: 58px;
+            height: 58px;
+            border-radius: 20px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--indigo-soft);
+            color: var(--indigo-primary);
+        }
+
+        .toast-pill {
+            position: fixed;
+            top: calc(var(--safe-top) + 74px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-30px);
+            background: var(--indigo-deep);
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 99px;
+            font-size: 12.5px;
+            font-weight: 800;
+            box-shadow: 0 12px 28px rgba(30, 27, 75, 0.35);
+            z-index: 250;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 90vw;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .toast-pill.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .credits-bar {
+            text-align: center;
+            padding: 12px 8px 6px;
+            font-size: 11px;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+        .credits-bar strong { color: var(--indigo-deep); }
+
+        /* ==================== OFFICIAL A4 PRINT STYLES ==================== */
+        .print-letterhead { display: none; }
+
+        @media print {
+            html, body, .app-shell, .main-viewport {
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                display: block !important;
+            }
+            .no-print, .ambient-canvas, .top-bar, .floating-dock-wrap, #splash-loader, .toast-pill, .modal-backdrop {
+                display: none !important;
+            }
+            .print-letterhead {
+                display: flex !important;
+                align-items: center;
+                justify-content: space-between;
+                border-bottom: 2px solid #1e1b4b;
+                padding-bottom: 12px;
+                margin-bottom: 16px;
+            }
+            .view-stage { max-width: 100% !important; }
+            .surface-card {
+                box-shadow: none !important;
+                border: 1px solid #d4d4d8 !important;
+                border-radius: 12px !important;
+                break-inside: avoid;
+            }
+            .data-table-box { overflow: visible !important; }
+            table { font-size: 10px !important; }
+            th, td { padding: 6px 7px !important; }
+            @page { size: A4 portrait; margin: 12mm; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Animated Mesh Background -->
+    <div class="ambient-canvas no-print">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- ==================== SPLASH LOADER ==================== -->
+    <div id="splash-loader">
+        <div class="splash-emblem-row">
+            <div class="splash-logo-box">
+                <img src="college_logo.png" alt="College Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23eef2ff%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22900%22 fill=%22%23312e81%22 text-anchor=%22middle%22>MGC</text></svg>';">
+            </div>
+            <div class="splash-logo-box nss-accent">
+                <img src="nss_logo.png" alt="NSS Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ffe4e6%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22900%22 fill=%22%23be123c%22 text-anchor=%22middle%22>NSS</text></svg>';">
+            </div>
+        </div>
+        <div class="splash-heading">ഡിജിറ്റൽ ഡി-അഡിക്ഷൻ സർവേ</div>
+        <div class="splash-tag">NSS UNITS 30 & 63</div>
+        <div class="splash-sub">Mahatma Gandhi College Iritty • NOT ME BUT YOU</div>
+        <div class="pulse-loader">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- ==================== APP SHELL ==================== -->
+    <div class="app-shell">
+
+        <!-- Top Frosted Header -->
+        <header class="top-bar no-print">
+            <div class="top-bar-inner">
+                <div class="brand-cluster">
+                    <img src="college_logo.png" alt="College" class="brand-logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23eef2ff%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22900%22 fill=%22%23312e81%22 text-anchor=%22middle%22>MGC</text></svg>';">
+                    <img src="nss_logo.png" alt="NSS" class="brand-logo nss-ring" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ffe4e6%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22900%22 fill=%22%23be123c%22 text-anchor=%22middle%22>NSS</text></svg>';">
+                    <div class="brand-titles">
+                        <h1>Digital De-addiction Survey</h1>
+                        <p>NSS Units 30 & 63 • MG College Iritty</p>
+                    </div>
+                </div>
+                <button type="button" id="syncBadge" class="sync-chip" onclick="syncOfflineQueue(false)">
+                    <span class="sync-pulse"></span>
+                    <span id="syncText">SYNCED</span>
+                </button>
+            </div>
+
+            <!-- Offline Queue Banner -->
+            <div id="offlineBanner" class="offline-strip hidden">
+                <span id="offlineBannerText">Offline: 0 entries pending sync</span>
+                <button type="button" onclick="syncOfflineQueue(false)">SYNC NOW</button>
+            </div>
+        </header>
+
+        <!-- Scrollable Main Viewport -->
+        <main class="main-viewport" id="mainScroll">
+
+            <!-- Official A4 Print Letterhead -->
+            <div class="print-letterhead">
+                <img src="college_logo.png" alt="College" style="width:56px; height:56px; object-fit:contain;" onerror="this.style.display='none'">
+                <div style="text-align:center;">
+                    <div style="font-size:16px; font-weight:900; text-transform:uppercase; color:#1e1b4b;">Mahatma Gandhi College, Iritty</div>
+                    <div style="font-size:12px; font-weight:800; color:#4338ca;">NSS Units 30 & 63 — Special Camp Analytical Report</div>
+                    <div style="font-size:14px; font-weight:800; margin-top:2px;">Digital De-addiction Household Survey (ഡിജിറ്റൽ ഡി-അഡിക്ഷൻ സർവേ)</div>
+                    <div id="printReportDate" style="font-size:10px; color:#52525b; margin-top:3px; font-weight:700;"></div>
+                </div>
+                <img src="nss_logo.png" alt="NSS" style="width:56px; height:56px; object-fit:contain;" onerror="this.style.display='none'">
+            </div>
+
+            <!-- ==================== VIEW 1 (DEFAULT): LIVE DASHBOARD ==================== -->
+            <div id="view-dashboard" class="view-stage">
+
+                <!-- Aurora Hero Card with Custom SVG Wave Illustration -->
+                <div class="aurora-hero">
+                    <svg class="hero-wave-svg" viewBox="0 0 240 120" fill="none">
+                        <path d="M0 90 C 40 30, 80 110, 120 55 C 160 0, 200 85, 240 25 L 240 120 L 0 120 Z" fill="#ffffff"/>
+                        <circle cx="195" cy="30" r="18" stroke="#fde68a" stroke-width="3" fill="none"/>
+                    </svg>
+
+                    <div class="hero-header-row">
+                        <div>
+                            <span class="camp-pill">✦ NSS Units 30 & 63 • Live Camp</span>
+                            <div class="hero-count" id="dash-total-houses">0</div>
+                            <div class="hero-caption">Completed Household Surveys</div>
+                        </div>
+                        <button type="button" class="share-circle-btn" onclick="copyWhatsAppSummary()" title="Copy WhatsApp Summary">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="hero-stats-strip">
+                        <div class="hero-stat-tile">
+                            <div class="hero-stat-num" id="dash-total-people">0</div>
+                            <div class="hero-stat-name">Members</div>
+                        </div>
+                        <div class="hero-stat-tile">
+                            <div class="hero-stat-num" id="dash-pledges" style="color:#5eead4;">0</div>
+                            <div class="hero-stat-name">Pledges</div>
+                        </div>
+                        <div class="hero-stat-tile">
+                            <div class="hero-stat-num" id="dash-high-risk-pct" style="color:#fde68a;">0%</div>
+                            <div class="hero-stat-name">High Risk</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sunset Coral Primary CTA Button -->
+                <button type="button" class="launch-survey-btn no-print" onclick="switchTab('survey')">
+                    <div style="text-align:left;">
+                        <div style="font-size:15.5px; font-weight:900; letter-spacing:0.1px;">Start New Household Survey</div>
+                        <div style="font-size:11.5px; color:rgba(255,255,255,0.88); font-weight:600; margin-top:2px;">പുതിയ കുടുംബ സർവേ ആരംഭിക്കുക</div>
+                    </div>
+                    <div class="launch-badge-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </div>
+                </button>
+
+                <!-- Graphical SVG Radial Risk Gauge Card -->
+                <div class="surface-card">
+                    <div class="card-eyebrow">
+                        <span>🎯 Addiction Risk Profile</span>
+                        <span id="dash-avg-score" style="background:var(--indigo-soft); color:var(--indigo-primary); padding:4px 10px; border-radius:99px; font-size:10px;">Avg: 0.0 / 15</span>
+                    </div>
+                    <div class="gauge-layout">
+                        <div class="svg-gauge-wrap">
+                            <svg viewBox="0 0 120 120">
+                                <circle class="gauge-bg-ring" cx="60" cy="60" r="48"></circle>
+                                <circle id="ring-low" class="gauge-seg" cx="60" cy="60" r="48" stroke="#0d9488" stroke-dasharray="0 302"></circle>
+                                <circle id="ring-mod" class="gauge-seg" cx="60" cy="60" r="48" stroke="#ea580c" stroke-dasharray="0 302"></circle>
+                                <circle id="ring-high" class="gauge-seg" cx="60" cy="60" r="48" stroke="#be123c" stroke-dasharray="0 302"></circle>
+                            </svg>
+                            <div class="gauge-center-label">
+                                <div class="gauge-score-big" id="gauge-center-num">0</div>
+                                <div class="gauge-score-sub">Houses</div>
+                            </div>
+                        </div>
+                        <div class="gauge-legend-list">
+                            <div class="g-legend-row">
+                                <span><span class="g-dot" style="background:#0d9488;"></span>Low Risk</span>
+                                <strong id="cnt-low">0</strong>
+                            </div>
+                            <div class="g-legend-row">
+                                <span><span class="g-dot" style="background:#ea580c;"></span>Moderate</span>
+                                <strong id="cnt-mod">0</strong>
+                            </div>
+                            <div class="g-legend-row">
+                                <span><span class="g-dot" style="background:#be123c;"></span>High Risk</span>
+                                <strong id="cnt-high">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Camp Insights Card -->
+                <div class="surface-card">
+                    <div class="card-eyebrow">
+                        <span>💡 Live Camp Insights</span>
+                    </div>
+                    <div id="liveInsightsList" class="insight-stack">
+                        <div class="insight-card-row">
+                            <span class="insight-glyph" style="background:var(--indigo-soft); color:var(--indigo-primary);">i</span>
+                            <span>Key analytical insights will appear here automatically as household surveys are submitted.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2x2 Bento Digital Penetration Grid -->
+                <div class="surface-card">
+                    <div class="card-eyebrow">
+                        <span>📊 Digital Penetration & Support</span>
+                    </div>
+                    <div class="bento-grid-2">
+                        <div class="bento-tile bento-indigo">
+                            <div class="bento-kicker">Total Smartphones</div>
+                            <div class="bento-num" style="color:var(--indigo-deep);" id="dash-phones">0</div>
+                            <div class="bento-note" id="dash-phone-ratio">0 / house</div>
+                        </div>
+                        <div class="bento-tile bento-violet">
+                            <div class="bento-kicker">High Data Spend</div>
+                            <div class="bento-num" style="color:var(--violet-accent);" id="dash-high-spend">0%</div>
+                            <div class="bento-note">₹1000+ / month</div>
+                        </div>
+                        <div class="bento-tile bento-crimson">
+                            <div class="bento-kicker">Counseling Needed</div>
+                            <div class="bento-num" style="color:var(--crimson-primary);" id="dash-counseling">0</div>
+                            <div class="bento-note">Follow-up requested</div>
+                        </div>
+                        <div class="bento-tile bento-coral">
+                            <div class="bento-kicker">Child Own Phone</div>
+                            <div class="bento-num" style="color:var(--coral-primary);" id="dash-child-phone">0</div>
+                            <div class="bento-note" id="dash-parental-pct">Parental Control: 0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Behavioral Indicators Progress Bars -->
+                <div class="surface-card">
+                    <div class="card-eyebrow">
+                        <span>📈 Behavioral & Clinical Indicators</span>
+                    </div>
+                    <div id="analyticsBars"></div>
+                </div>
+
+                <!-- Ward-Wise Coverage Card -->
+                <div class="surface-card">
+                    <div class="card-eyebrow">
+                        <span>📍 Ward-Wise Survey Coverage</span>
+                    </div>
+                    <div id="wardProgressGrid" class="ward-chip-grid"></div>
+                </div>
+
+                <footer class="credits-bar">
+                    <div>Real-time Cloud Analytics • NSS Units 30 & 63</div>
+                    <div style="margin-top:3px;">Developed by <strong>Aravind</strong> | MG College Iritty</div>
+                </footer>
+            </div>
+
+            <!-- ==================== VIEW 2: FIELD SURVEY FORM ==================== -->
+            <div id="view-survey" class="view-stage hidden">
+
+                <div class="survey-banner">
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:var(--indigo-deep);">Household Survey Form</div>
+                        <div style="font-size:11px; font-weight:700; color:var(--indigo-primary);">5 Quick Sections • Questions in Malayalam</div>
+                    </div>
+                    <button type="button" class="btn-muted" style="width:auto; padding:8px 13px; border-radius:99px; font-size:11.5px; font-weight:800; border:none; cursor:pointer;" onclick="switchTab('dashboard')">← Dashboard</button>
+                </div>
+
+                <!-- Interactive Quick-Jump Step Pills -->
+                <div class="step-jump-strip no-print">
+                    <button type="button" class="jump-pill" onclick="jumpToSec('sec-1')">1. Basic Info</button>
+                    <button type="button" class="jump-pill" onclick="jumpToSec('sec-2')">2. Devices</button>
+                    <button type="button" class="jump-pill" onclick="jumpToSec('sec-3')">3. Children</button>
+                    <button type="button" class="jump-pill" onclick="jumpToSec('sec-4')">4. Family Habits</button>
+                    <button type="button" class="jump-pill" onclick="jumpToSec('sec-5')">5. Health & Pledge</button>
+                </div>
+
+                <form id="surveyForm" novalidate>
+
+                    <!-- Section 1: Basic Information -->
+                    <section class="surface-card" id="sec-1">
+                        <div class="section-head">
+                            <span class="step-badge">1</span>
+                            <div>
+                                <div class="section-title">Basic Information</div>
+                                <div class="section-desc">Volunteer & Household Details</div>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="field-wrap">
+                                <label class="q-label" for="volunteerName">വളണ്ടിയറുടെ പേര് <span class="star-req">*</span></label>
+                                <input type="text" id="volunteerName" class="text-control" placeholder="Enter volunteer name" required>
+                            </div>
+                            <div class="field-wrap">
+                                <label class="q-label" for="unitNumber">NSS Unit Number</label>
+                                <input type="text" id="unitNumber" class="text-control text-locked" value="NSS Units 30 & 63" readonly>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="field-wrap">
+                                <label class="q-label" for="wardNo">വാർഡ് നമ്പർ <span class="star-req">*</span></label>
+                                <input type="text" id="wardNo" class="text-control" placeholder="Ward No." required>
+                            </div>
+                            <div class="field-wrap">
+                                <label class="q-label" for="houseNo">വീട്ടുപേര് / നമ്പർ <span class="star-req">*</span></label>
+                                <input type="text" id="houseNo" class="text-control" placeholder="House Name / No." required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="field-wrap">
+                                <label class="q-label" for="headName">കുടുംബനാഥന്റെ പേര് <span class="star-req">*</span></label>
+                                <input type="text" id="headName" class="text-control" placeholder="Head of family" required>
+                            </div>
+                            <div class="field-wrap">
+                                <label class="q-label" for="phoneNo">ഫോൺ നമ്പർ (Optional)</label>
+                                <input type="tel" id="phoneNo" class="text-control" placeholder="10-digit mobile" maxlength="10">
+                            </div>
+                        </div>
+
+                        <!-- Enhanced GPS Radar Card -->
+                        <div class="field-wrap">
+                            <div id="gpsCard" class="gps-box">
+                                <button type="button" id="gpsBtn" class="action-btn btn-outline-indigo" onclick="captureGPS()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>Tag GPS Location (Optional)</span>
+                                </button>
+                                <div id="gpsMeta" class="gps-info-bar hidden">
+                                    <span id="gpsCoordsText"></span>
+                                    <div style="display:flex; gap:10px; align-items:center;">
+                                        <a id="gpsMapLink" href="#" target="_blank" rel="noopener noreferrer" class="map-anchor">View Map ↗</a>
+                                        <button type="button" onclick="clearGPS()" style="background:none; border:none; color:var(--crimson-primary); font-size:11px; font-weight:800; cursor:pointer;">Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="gpsCoords" value="">
+                            <input type="hidden" id="gpsAccuracy" value="">
+                        </div>
+                    </section>
+
+                    <!-- Section 2: Devices & Internet Connectivity -->
+                    <section class="surface-card" id="sec-2">
+                        <div class="section-head">
+                            <span class="step-badge">2</span>
+                            <div>
+                                <div class="section-title">Devices & Connectivity</div>
+                                <div class="section-desc">Household Devices & Monthly Spend</div>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="field-wrap">
+                                <label class="q-label" for="adultsCount">മുതിർന്നവർ (18+) <span class="star-req">*</span></label>
+                                <input type="number" id="adultsCount" class="text-control" min="0" max="25" placeholder="0" required>
+                            </div>
+                            <div class="field-wrap">
+                                <label class="q-label" for="childrenCount">കുട്ടികൾ (&lt;18) <span class="star-req">*</span></label>
+                                <input type="number" id="childrenCount" class="text-control" min="0" max="20" placeholder="0" required oninput="toggleChildrenPanel()">
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="field-wrap">
+                                <label class="q-label" for="smartphonesCount">സ്മാർട്ട്ഫോണുകൾ <span class="star-req">*</span></label>
+                                <input type="number" id="smartphonesCount" class="text-control" min="0" max="25" placeholder="0" required>
+                            </div>
+                            <div class="field-wrap">
+                                <label class="q-label" for="otherDevicesCount">സ്മാർട്ട് ടിവി / ലാപ്‌ടോപ്പ്</label>
+                                <input type="number" id="otherDevicesCount" class="text-control" min="0" max="20" placeholder="0">
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">വീട്ടിൽ ബ്രോഡ്ബാൻഡ് / Wi-Fi കണക്ഷൻ ഉണ്ടോ? <span class="star-req">*</span></label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="hasWifi" value="Yes"><span class="choice-face"><span class="choice-tick">✓</span> ഉണ്ട്</span></label>
+                                <label class="choice-tile"><input type="radio" name="hasWifi" value="No" checked><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">വീട്ടിലെ ആകെ പ്രതിമാസ ഇന്റർനെറ്റ് / റീചാർജ് ചെലവ്</label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="monthlySpend" value="<500" checked><span class="choice-face"><span class="choice-tick">✓</span> ₹500-ൽ താഴെ</span></label>
+                                <label class="choice-tile"><input type="radio" name="monthlySpend" value="500-1000"><span class="choice-face"><span class="choice-tick">✓</span> ₹500 - ₹1000</span></label>
+                                <label class="choice-tile"><input type="radio" name="monthlySpend" value="1000+"><span class="choice-face"><span class="choice-tick">✓</span> ₹1000-ന് മുകളിൽ</span></label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Children & Youth Usage -->
+                    <section class="surface-card" id="sec-3">
+                        <div class="section-head">
+                            <span class="step-badge">3</span>
+                            <div>
+                                <div class="section-title">Children & Youth Usage</div>
+                                <div class="section-desc">Under 18 Digital Habits & Safety</div>
+                            </div>
+                        </div>
+
+                        <div id="childrenPanel" class="child-zone">
+                            <div class="field-wrap">
+                                <label class="q-label">കുട്ടികൾക്ക് സ്വന്തമായി സ്മാർട്ട്ഫോൺ ഉണ്ടോ?</label>
+                                <div class="choice-grid">
+                                    <label class="choice-tile"><input type="radio" name="childOwnPhone" value="No" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല</span></label>
+                                    <label class="choice-tile"><input type="radio" name="childOwnPhone" value="Yes" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഉണ്ട്</span></label>
+                                </div>
+                            </div>
+
+                            <div class="field-wrap">
+                                <label class="q-label">കുട്ടികളുടെ ശരാശരി പ്രതിദിന സ്ക്രീൻ സമയം</label>
+                                <div class="choice-grid">
+                                    <label class="choice-tile"><input type="radio" name="childScreenTime" value="Less than 1 hr" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> &lt; 1 മണിക്കൂർ</span></label>
+                                    <label class="choice-tile"><input type="radio" name="childScreenTime" value="1-3 hrs" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> 1 - 3 മണിക്കൂർ</span></label>
+                                    <label class="choice-tile"><input type="radio" name="childScreenTime" value="3+ hrs" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> 3+ മണിക്കൂർ</span></label>
+                                </div>
+                            </div>
+
+                            <div class="field-wrap">
+                                <label class="q-label">പ്രധാന ഉപയോഗം (ഒന്നിലധികം തിരഞ്ഞെടുക്കാം)</label>
+                                <div class="choice-grid">
+                                    <label class="choice-tile"><input type="checkbox" name="childPurpose" value="Study"><span class="choice-face"><span class="choice-tick">✓</span> പഠനം</span></label>
+                                    <label class="choice-tile"><input type="checkbox" name="childPurpose" value="Reels/Shorts"><span class="choice-face"><span class="choice-tick">✓</span> റീൽസ് / ഷോർട്ട്സ്</span></label>
+                                    <label class="choice-tile"><input type="checkbox" name="childPurpose" value="Gaming"><span class="choice-face"><span class="choice-tick">✓</span> ഓൺലൈൻ ഗെയിമിംഗ്</span></label>
+                                    <label class="choice-tile"><input type="checkbox" name="childPurpose" value="Cartoons"><span class="choice-face"><span class="choice-tick">✓</span> കാർട്ടൂൺ / വീഡിയോ</span></label>
+                                </div>
+                            </div>
+
+                            <div class="field-wrap">
+                                <label class="q-label">കുട്ടികളുടെ ഫോണിൽ Parental Control / സമയപരിധി ഉണ്ടോ?</label>
+                                <div class="choice-grid">
+                                    <label class="choice-tile"><input type="radio" name="parentalControl" value="Yes" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഉണ്ട്</span></label>
+                                    <label class="choice-tile"><input type="radio" name="parentalControl" value="No" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല</span></label>
+                                </div>
+                            </div>
+
+                            <div class="field-wrap">
+                                <label class="q-label">ഫോൺ കാരണം പഠനത്തിലോ പുറത്തുപോയുള്ള കളിയിലോ കുറവ് വന്നിട്ടുണ്ടോ?</label>
+                                <div class="choice-grid">
+                                    <label class="choice-tile"><input type="radio" name="childImpact" value="No" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല</span></label>
+                                    <label class="choice-tile"><input type="radio" name="childImpact" value="Mild" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ചെറിയ തോതിൽ</span></label>
+                                    <label class="choice-tile"><input type="radio" name="childImpact" value="Severe" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> കാര്യമായി ഉണ്ട്</span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Adult & Family Habits -->
+                    <section class="surface-card" id="sec-4">
+                        <div class="section-head">
+                            <span class="step-badge">4</span>
+                            <div>
+                                <div class="section-title">Adult & Family Habits</div>
+                                <div class="section-desc">Screen Behavior & Family Time</div>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">മുതിർന്നവരുടെ ശരാശരി പ്രതിദിന ഫോൺ ഉപയോഗം <span class="star-req">*</span></label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="adultScreenTime" value="Less than 2 hrs" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> &lt; 2 മണിക്കൂർ</span></label>
+                                <label class="choice-tile"><input type="radio" name="adultScreenTime" value="2-4 hrs" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> 2 - 4 മണിക്കൂർ</span></label>
+                                <label class="choice-tile"><input type="radio" name="adultScreenTime" value="4+ hrs" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> 4+ മണിക്കൂർ</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">മുതിർന്നവരുടെ പ്രധാന ഫോൺ ഉപയോഗം</label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="checkbox" name="adultPurpose" value="Work/News"><span class="choice-face"><span class="choice-tick">✓</span> ജോലി / വാർത്ത</span></label>
+                                <label class="choice-tile"><input type="checkbox" name="adultPurpose" value="Reels/Shorts"><span class="choice-face"><span class="choice-tick">✓</span> റീൽസ് / ഷോർട്ട്സ്</span></label>
+                                <label class="choice-tile"><input type="checkbox" name="adultPurpose" value="Social Media"><span class="choice-face"><span class="choice-tick">✓</span> വാട്സ്ആപ്പ് / FB</span></label>
+                                <label class="choice-tile"><input type="checkbox" name="adultPurpose" value="OTT/Videos"><span class="choice-face"><span class="choice-tick">✓</span> സിനിമ / YouTube</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">രാവിലെ ഉണർന്നയുടൻ (15 മിനിറ്റിനുള്ളിൽ) ഫോൺ നോക്കുന്ന ശീലമുണ്ടോ? <span class="star-req">*</span></label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="morningCheck" value="No" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല</span></label>
+                                <label class="choice-tile"><input type="radio" name="morningCheck" value="Sometimes" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ചിലപ്പോൾ</span></label>
+                                <label class="choice-tile"><input type="radio" name="morningCheck" value="Daily" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ദിവസവും</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">രാത്രി ഉറങ്ങുന്നതിന് തൊട്ടുമുൻപ് ഫോൺ നോക്കുന്ന ശീലമുണ്ടോ? <span class="star-req">*</span></label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="nightUsage" value="Rarely/No" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല / അപൂർവ്വം</span></label>
+                                <label class="choice-tile"><input type="radio" name="nightUsage" value="Sometimes" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ചിലപ്പോൾ</span></label>
+                                <label class="choice-tile"><input type="radio" name="nightUsage" value="Daily" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ദിവസവും</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">ഭക്ഷണം കഴിക്കുമ്പോൾ ഫോൺ / ടിവി ഉപയോഗിക്കാറുണ്ടോ?</label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="mealUsage" value="No" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല</span></label>
+                                <label class="choice-tile"><input type="radio" name="mealUsage" value="Yes" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഉണ്ട്</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">ഫോൺ കാരണം വീട്ടുകാർ തമ്മിലുള്ള സംസാരവും ഒരുമിച്ചുള്ള സമയവും കുറഞ്ഞിട്ടുണ്ടോ?</label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="familyImpact" value="No" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല</span></label>
+                                <label class="choice-tile"><input type="radio" name="familyImpact" value="Moderate" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഒരു പരിധി വരെ</span></label>
+                                <label class="choice-tile"><input type="radio" name="familyImpact" value="High" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> വളരെ അധികം</span></label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 5: Health Impact & Pledge -->
+                    <section class="surface-card" id="sec-5">
+                        <div class="section-head">
+                            <span class="step-badge">5</span>
+                            <div>
+                                <div class="section-title">Health Impact & Pledge</div>
+                                <div class="section-desc">Clinical Signs, Detox Pledge & Follow-up</div>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">അമിത സ്ക്രീൻ ഉപയോഗം മൂലമുള്ള ലക്ഷണങ്ങൾ (ബാധകമായവ തിരഞ്ഞെടുക്കുക)</label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="checkbox" name="symptoms" value="Sleep Loss" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഉറക്കക്കുറവ്</span></label>
+                                <label class="choice-tile"><input type="checkbox" name="symptoms" value="Eye Strain" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> കണ്ണിന് അസ്വസ്ഥത</span></label>
+                                <label class="choice-tile"><input type="checkbox" name="symptoms" value="Low Focus" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ശ്രദ്ധക്കുറവ്</span></label>
+                                <label class="choice-tile"><input type="checkbox" name="symptoms" value="Irritability" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ദേഷ്യം / സമ്മർദ്ദം</span></label>
+                                <label class="choice-tile"><input type="checkbox" name="symptoms" value="Nomophobia" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഫോൺ മാറ്റിവെച്ചാൽ അസ്വസ്ഥത</span></label>
+                                <label class="choice-tile"><input type="checkbox" name="symptoms" value="Neck/Back Pain" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> കഴുത്ത് / നടുവേദന</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">വീട്ടിൽ "No-Phone Zone" (ഭക്ഷണസമയത്തോ രാത്രിയോ ഫോൺ മാറ്റിവെക്കുന്ന രീതി) ഉണ്ടോ?</label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="noPhoneZone" value="Yes" onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഉണ്ട്</span></label>
+                                <label class="choice-tile"><input type="radio" name="noPhoneZone" value="No" checked onchange="calculateRisk()"><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">ഡിജിറ്റൽ ഡി-അഡിക്ഷൻ കൗൺസിലിംഗോ തുടർസഹായമോ ആവശ്യമുണ്ടോ?</label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="counselingNeed" value="No" checked><span class="choice-face"><span class="choice-tick">✓</span> ആവശ്യമില്ല</span></label>
+                                <label class="choice-tile"><input type="radio" name="counselingNeed" value="Interested"><span class="choice-face"><span class="choice-tick">✓</span> താൽപ്പര്യമുണ്ട്</span></label>
+                                <label class="choice-tile"><input type="radio" name="counselingNeed" value="Urgent"><span class="choice-face"><span class="choice-tick">✓</span> അടിയന്തര ആവശ്യം</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label">ഡിജിറ്റൽ ഡി-അഡിക്ഷൻ പ്രതിജ്ഞ & ബോധവൽക്കരണം നൽകി <span class="star-req">*</span></label>
+                            <div class="choice-grid">
+                                <label class="choice-tile"><input type="radio" name="pledgeTaken" value="Yes" checked><span class="choice-face"><span class="choice-tick">✓</span> അതെ, പ്രതിജ്ഞ എടുത്തു</span></label>
+                                <label class="choice-tile"><input type="radio" name="pledgeTaken" value="No"><span class="choice-face"><span class="choice-tick">✓</span> ഇല്ല</span></label>
+                            </div>
+                        </div>
+
+                        <div class="field-wrap">
+                            <label class="q-label" for="remarks">പ്രത്യേക നിരീക്ഷണങ്ങൾ (Optional)</label>
+                            <textarea id="remarks" class="text-control" rows="2" placeholder="Additional remarks or notes..."></textarea>
+                        </div>
+
+                        <!-- Live Risk Score Meter -->
+                        <div class="risk-meter-card">
+                            <div>
+                                <div style="font-size:10.5px; font-weight:800; color:var(--ink-muted); text-transform:uppercase;">Addiction Risk Score: <span id="riskScoreNum">0</span> / 15</div>
+                                <div style="font-size:13px; font-weight:900; color:var(--indigo-deep); margin-top:2px;">Auto-Calculated Risk Level</div>
+                            </div>
+                            <span id="riskDisplay" class="risk-tag tag-low">Low Risk</span>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="action-btn btn-indigo-grad">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Submit Survey
+                        </button>
+                    </section>
+                </form>
+
+                <footer class="credits-bar">
+                    <div>NSS Special Camp — Digital De-addiction Initiative</div>
+                    <div style="margin-top:3px;">Developed by <strong>Aravind</strong> • NSS Units 30 & 63, MG College Iritty</div>
+                </footer>
+            </div>
+
+            <!-- ==================== VIEW 3: ADMIN & A4 REPORT ==================== -->
+            <div id="view-admin" class="view-stage hidden">
+                <div class="surface-card">
+                    <div class="section-head no-print" style="justify-content:space-between;">
+                        <div>
+                            <div class="section-title">Admin Control & Report</div>
+                            <div class="section-desc">Live Cloud Records, CSV Export & A4 Print</div>
+                        </div>
+                        <button type="button" class="btn-del-pill" onclick="lockAdmin()">🔒 Lock</button>
+                    </div>
+
+                    <div class="bento-grid-2" style="margin-bottom:14px;">
+                        <div class="bento-tile bento-indigo" style="padding:11px 13px;">
+                            <div class="bento-kicker">Total Houses</div>
+                            <div class="bento-num" style="font-size:21px; color:var(--indigo-deep);" id="adm-houses">0</div>
+                        </div>
+                        <div class="bento-tile bento-crimson" style="padding:11px 13px;">
+                            <div class="bento-kicker">High Risk / Counseling</div>
+                            <div class="bento-num" style="font-size:21px; color:var(--crimson-primary);" id="adm-high">0</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2 no-print" style="margin-bottom:12px;">
+                        <button type="button" class="action-btn btn-indigo-grad" style="padding:11px; font-size:12.5px;" onclick="exportToCSV()">
+                            📥 Export Excel / CSV
+                        </button>
+                        <button type="button" class="action-btn btn-outline-indigo" style="padding:11px; font-size:12.5px;" onclick="window.print()">
+                            🖨️ A4 Print / PDF
+                        </button>
+                    </div>
+
+                    <div class="field-wrap no-print">
+                        <input type="text" id="adminSearch" class="text-control" placeholder="🔍 Search ward, house, head, or volunteer..." oninput="renderAdminTable()">
+                    </div>
+
+                    <div class="data-table-box">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Ward / House</th>
+                                    <th>Head of Family</th>
+                                    <th>Devices</th>
+                                    <th>Risk</th>
+                                    <th>Counseling</th>
+                                    <th>GPS</th>
+                                    <th>Volunteer</th>
+                                    <th class="no-print">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody">
+                                <tr><td colspan="9" style="text-align:center; padding:20px; color:var(--ink-muted);">Loading records...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Floating Pill Dock Navigation (Dashboard First!) -->
+        <div class="floating-dock-wrap no-print">
+            <nav class="floating-dock">
+                <button type="button" class="dock-tab active" id="nav-dashboard" onclick="switchTab('dashboard')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button type="button" class="dock-tab" id="nav-survey" onclick="switchTab('survey')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <span>Survey</span>
+                </button>
+                <button type="button" class="dock-tab" id="nav-admin" onclick="switchTab('admin')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Admin</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PIN VERIFICATION MODAL ==================== -->
+    <div id="adminPinModal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-emblem">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 style="font-size:17px; font-weight:900; color:var(--indigo-deep); margin-bottom:4px;">Admin Verification</h3>
+            <p style="font-size:12px; color:var(--ink-muted); margin-bottom:14px;">Enter PIN to unlock Admin Panel</p>
+            <input type="password" id="adminPinInput" inputmode="numeric" class="text-control" placeholder="••••" style="text-align:center; font-size:20px !important; letter-spacing:6px; margin-bottom:14px;">
+            <div class="grid-2">
+                <button type="button" class="action-btn btn-muted" onclick="closePinModal()">Cancel</button>
+                <button type="button" class="action-btn btn-indigo-grad" style="padding:11px;" onclick="verifyAdminPin()">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+    <div id="deleteModal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-emblem" style="background:var(--crimson-soft); color:var(--crimson-primary);">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </div>
+            <h3 style="font-size:17px; font-weight:900; color:var(--indigo-deep); margin-bottom:4px;">Delete Survey Entry?</h3>
+            <p style="font-size:12px; color:var(--ink-muted); margin-bottom:16px;">This household record will be permanently deleted from the cloud database.</p>
+            <div class="grid-2">
+                <button type="button" class="action-btn btn-muted" onclick="closeDeleteModal()">Cancel</button>
+                <button type="button" class="action-btn" style="background:var(--crimson-primary); color:#ffffff; padding:11px;" onclick="confirmDeleteEntry()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toastBar" class="toast-pill"></div>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <script>
+        // ==========================================
+        // 1. FIREBASE CONFIGURATION
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAvlJwSwc9js573flUzvNzP9WWqhyVJLTk",
+            authDomain: "digital-deaddiction-survey.firebaseapp.com",
+            databaseURL: "https://digital-deaddiction-survey-default-rtdb.firebaseio.com",
+            projectId: "digital-deaddiction-survey",
+            storageBucket: "digital-deaddiction-survey.firebasestorage.app",
+            messagingSenderId: "430494159866",
+            appId: "1:430494159866:web:2ae8f4e1c0dae635340a43"
+        };
+
+        const DB_NODE = "digital_deaddiction_survey";
+        const OFFLINE_KEY = "nss_3063_digital_offline_queue";
+        const VOLUNTEER_CACHE = "nss_3063_volunteer_cache";
+        const ADMIN_PIN = "3063";
+
+        let db = null;
+        let allSurveys = [];
+        let isAdminUnlocked = false;
+        let pendingDeleteKey = null;
+
+        // Safe localStorage wrappers to prevent crashes in private/restricted mobile WebViews
+        function safeStorageGet(key, fallback = null) {
+            try {
+                const val = localStorage.getItem(key);
+                return val !== null ? val : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeStorageSet(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (e) {}
+        }
+
+        function safeStorageRemove(key) {
+            try {
+                localStorage.removeItem(key);
+            } catch (e) {}
+        }
+
+        try {
+            if (typeof firebase !== "undefined") {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.database();
+            }
+        } catch (err) {
+            console.error("Firebase initialization failed:", err);
+        }
+
+        // ==========================================
+        // 2. APP BOOTSTRAP (DASHBOARD FIRST)
+        // ==========================================
+        window.addEventListener("DOMContentLoaded", () => {
+            restoreVolunteerCache();
+            toggleChildrenPanel();
+            calculateRisk();
+            updateOfflineBanner();
+            updateDashboardAnalytics();
+
+            const printDateEl = document.getElementById("printReportDate");
+            if (printDateEl) {
+                printDateEl.textContent = "Generated on: " + new Date().toLocaleString("en-IN");
+            }
+
+            window.addEventListener("online", () => syncOfflineQueue(true));
+
+            setTimeout(() => {
+                const splash = document.getElementById("splash-loader");
+                if (splash) splash.classList.add("fade-out");
+            }, 850);
+
+            if (db) {
+                db.ref(".info/connected").on("value", (snap) => {
+                    const pill = document.getElementById("syncBadge");
+                    const text = document.getElementById("syncText");
+                    if (snap.val() === true) {
+                        pill.classList.remove("offline");
+                        text.textContent = "SYNCED";
+                        syncOfflineQueue(true);
+                    } else {
+                        pill.classList.add("offline");
+                        text.textContent = "OFFLINE";
+                    }
+                });
+
+                db.ref(DB_NODE).on("value", (snapshot) => {
+                    const data = snapshot.val();
+                    allSurveys = [];
+                    if (data) {
+                        Object.keys(data).forEach((key) => {
+                            allSurveys.push({ firebaseKey: key, ...data[key] });
+                        });
+                        allSurveys.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                    }
+                    updateDashboardAnalytics();
+                    renderAdminTable();
+                }, (error) => {
+                    console.error("Database read error:", error);
+                    showToast("⚠️ Database sync error. Check Firebase Rules.");
+                });
+            } else {
+                document.getElementById("syncBadge").classList.add("offline");
+                document.getElementById("syncText").textContent = "OFFLINE";
+            }
+        });
+
+        // ==========================================
+        // 3. TAB NAVIGATION, SMOOTH SCROLL & ADMIN AUTH
+        // ==========================================
+        function switchTab(tab) {
+            if (tab === "admin" && !isAdminUnlocked) {
+                document.getElementById("adminPinInput").value = "";
+                document.getElementById("adminPinModal").classList.remove("hidden");
+                setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+                return;
+            }
+
+            ["dashboard", "survey", "admin"].forEach((name) => {
+                document.getElementById(`view-${name}`).classList.toggle("hidden", name !== tab);
+                document.getElementById(`nav-${name}`).classList.toggle("active", name === tab);
+            });
+
+            document.getElementById("mainScroll").scrollTop = 0;
+
+            if (tab === "dashboard") updateDashboardAnalytics();
+            if (tab === "admin") renderAdminTable();
+        }
+
+        function jumpToSec(id) {
+            const target = document.getElementById(id);
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+
+        function closePinModal() {
+            document.getElementById("adminPinModal").classList.add("hidden");
+        }
+
+        function verifyAdminPin() {
+            const entered = document.getElementById("adminPinInput").value.trim();
+            if (entered === ADMIN_PIN) {
+                isAdminUnlocked = true;
+                closePinModal();
+                switchTab("admin");
+                showToast("🔓 Admin Panel Unlocked");
+            } else {
+                showToast("❌ Invalid PIN!");
+                document.getElementById("adminPinInput").value = "";
+            }
+        }
+
+        document.getElementById("adminPinInput").addEventListener("keyup", (e) => {
+            if (e.key === "Enter") verifyAdminPin();
+        });
+
+        function lockAdmin() {
+            isAdminUnlocked = false;
+            switchTab("dashboard");
+            showToast("🔒 Admin Panel Locked");
+        }
+
+        // ==========================================
+        // 4. FORM LOGIC, GPS RADAR & CLINICAL RISK (0–15)
+        // ==========================================
+        let toastTimer = null;
+        function showToast(msg) {
+            const bar = document.getElementById("toastBar");
+            bar.textContent = msg;
+            bar.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => bar.classList.remove("show"), 3000);
+        }
+
+        function saveVolunteerCache() {
+            safeStorageSet(VOLUNTEER_CACHE, JSON.stringify({
+                volunteerName: document.getElementById("volunteerName").value.trim(),
+                wardNo: document.getElementById("wardNo").value.trim()
+            }));
+        }
+
+        function restoreVolunteerCache() {
+            try {
+                const c = JSON.parse(safeStorageGet(VOLUNTEER_CACHE, "null"));
+                if (!c) return;
+                if (c.volunteerName) document.getElementById("volunteerName").value = c.volunteerName;
+                if (c.wardNo) document.getElementById("wardNo").value = c.wardNo;
+            } catch (e) {}
+        }
+
+        function toggleChildrenPanel() {
+            const val = document.getElementById("childrenCount").value;
+            const panel = document.getElementById("childrenPanel");
+            panel.style.opacity = (val !== "" && Number(val) === 0) ? "0.42" : "1";
+            calculateRisk();
+        }
+
+        // High-Accuracy GPS with Automatic Network Fallback
+        function captureGPS() {
+            const btn = document.getElementById("gpsBtn");
+            const card = document.getElementById("gpsCard");
+            const meta = document.getElementById("gpsMeta");
+
+            if (!navigator.geolocation) {
+                showToast("❌ GPS is not supported on this browser.");
+                return;
+            }
+
+            if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+                showToast("⚠️ GPS requires HTTPS (works automatically on GitHub Pages).");
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="radar-dot"></span> <span>Acquiring GPS signal...</span>`;
+
+            const onSuccess = (pos) => {
+                const lat = pos.coords.latitude.toFixed(6);
+                const lng = pos.coords.longitude.toFixed(6);
+                const acc = Math.round(pos.coords.accuracy || 0);
+                const coords = `${lat}, ${lng}`;
+
+                document.getElementById("gpsCoords").value = coords;
+                document.getElementById("gpsAccuracy").value = acc ? `±${acc}m` : "";
+                document.getElementById("gpsCoordsText").textContent = `📍 ${lat}, ${lng} (±${acc}m)`;
+                document.getElementById("gpsMapLink").href = `https://www.google.com/maps?q=${lat},${lng}`;
+
+                card.classList.add("tagged");
+                meta.classList.remove("hidden");
+                btn.disabled = false;
+                btn.innerHTML = `✅ Location Tagged — Tap to Refresh`;
+                showToast(`📍 GPS Tagged! Accuracy: ±${acc}m`);
+            };
+
+            const onFinalError = (err) => {
+                btn.disabled = false;
+                btn.innerHTML = `📍 Retry GPS Location`;
+                if (err.code === 1) {
+                    showToast("⚠️ Location permission denied. Enable GPS in browser settings.");
+                } else if (err.code === 2) {
+                    showToast("⚠️ GPS signal unavailable. Turn on device Location.");
+                } else {
+                    showToast("⚠️ Location timed out. Try stepping near a window.");
+                }
+            };
+
+            navigator.geolocation.getCurrentPosition(
+                onSuccess,
+                (err) => {
+                    if (err.code === 1) {
+                        onFinalError(err);
+                    } else {
+                        btn.innerHTML = `<span class="radar-dot"></span> <span>Switching to Network Location...</span>`;
+                        navigator.geolocation.getCurrentPosition(
+                            onSuccess,
+                            onFinalError,
+                            { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+                        );
+                    }
+                },
+                { enableHighAccuracy: true, timeout: 8000, maximumAge: 15000 }
+            );
+        }
+
+        function clearGPS() {
+            document.getElementById("gpsCoords").value = "";
+            document.getElementById("gpsAccuracy").value = "";
+            document.getElementById("gpsCard").classList.remove("tagged");
+            document.getElementById("gpsMeta").classList.add("hidden");
+            document.getElementById("gpsBtn").innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Tag GPS Location (Optional)</span>`;
+        }
+
+        function calculateRisk() {
+            let score = 0;
+            const childCount = Number(document.getElementById("childrenCount").value || 0);
+            const hasChildren = childCount > 0 || document.getElementById("childrenCount").value === "";
+
+            if (hasChildren) {
+                if (document.querySelector('input[name="childOwnPhone"]:checked')?.value === "Yes") score += 2;
+                const cst = document.querySelector('input[name="childScreenTime"]:checked')?.value;
+                if (cst === "1-3 hrs") score += 1;
+                if (cst === "3+ hrs") score += 2;
+                if (document.querySelector('input[name="childImpact"]:checked')?.value === "Severe") score += 2;
+                else if (document.querySelector('input[name="childImpact"]:checked')?.value === "Mild") score += 1;
+            }
+
+            const ast = document.querySelector('input[name="adultScreenTime"]:checked')?.value;
+            if (ast === "2-4 hrs") score += 1;
+            if (ast === "4+ hrs") score += 2;
+
+            if (document.querySelector('input[name="morningCheck"]:checked')?.value === "Daily") score += 1;
+            if (document.querySelector('input[name="nightUsage"]:checked')?.value === "Daily") score += 2;
+            else if (document.querySelector('input[name="nightUsage"]:checked')?.value === "Sometimes") score += 1;
+
+            if (document.querySelector('input[name="mealUsage"]:checked')?.value === "Yes") score += 1;
+
+            const fam = document.querySelector('input[name="familyImpact"]:checked')?.value;
+            if (fam === "High") score += 2;
+            else if (fam === "Moderate") score += 1;
+
+            if (document.querySelector('input[name="noPhoneZone"]:checked')?.value === "No") score += 1;
+
+            const symptomsCount = document.querySelectorAll('input[name="symptoms"]:checked').length;
+            score += Math.min(symptomsCount, 3);
+
+            score = Math.min(score, 15);
+            document.getElementById("riskScoreNum").textContent = score;
+
+            const badge = document.getElementById("riskDisplay");
+            badge.className = "risk-tag";
+            if (score >= 9) {
+                badge.classList.add("tag-high");
+                badge.textContent = "High Risk";
+                return { level: "High Risk", score };
+            } else if (score >= 5) {
+                badge.classList.add("tag-mod");
+                badge.textContent = "Moderate Risk";
+                return { level: "Moderate Risk", score };
+            } else {
+                badge.classList.add("tag-low");
+                badge.textContent = "Low Risk";
+                return { level: "Low Risk", score };
+            }
+        }
+
+        // ==========================================
+        // 5. FORM SUBMIT & OFFLINE AUTO-SYNC
+        // ==========================================
+        document.getElementById("surveyForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const volunteerName = document.getElementById("volunteerName").value.trim();
+            const unitGroup = "NSS Units 30 & 63";
+            const wardNo = document.getElementById("wardNo").value.trim();
+            const houseNo = document.getElementById("houseNo").value.trim();
+            const headName = document.getElementById("headName").value.trim();
+            const adultsCount = document.getElementById("adultsCount").value;
+            const childrenCount = document.getElementById("childrenCount").value;
+            const smartphonesCount = document.getElementById("smartphonesCount").value;
+
+            if (!volunteerName || !wardNo || !houseNo || !headName || adultsCount === "" || childrenCount === "" || smartphonesCount === "") {
+                showToast("⚠️ Please fill all required (*) fields!");
+                return;
+            }
+
+            saveVolunteerCache();
+
+            const childPurposes = Array.from(document.querySelectorAll('input[name="childPurpose"]:checked')).map(el => el.value);
+            const adultPurposes = Array.from(document.querySelectorAll('input[name="adultPurpose"]:checked')).map(el => el.value);
+            const symptoms = Array.from(document.querySelectorAll('input[name="symptoms"]:checked')).map(el => el.value);
+            const riskResult = calculateRisk();
+            const hasKids = Number(childrenCount) > 0;
+
+            const entry = {
+                timestamp: Date.now(),
+                dateStr: new Date().toLocaleString("en-IN"),
+                volunteerName,
+                unitGroup,
+                wardNo,
+                houseNo,
+                headName,
+                phoneNo: document.getElementById("phoneNo").value.trim() || "-",
+                gpsCoords: document.getElementById("gpsCoords").value || "-",
+                gpsAccuracy: document.getElementById("gpsAccuracy").value || "-",
+                adultsCount: Number(adultsCount),
+                childrenCount: Number(childrenCount),
+                smartphonesCount: Number(smartphonesCount),
+                otherDevicesCount: Number(document.getElementById("otherDevicesCount").value || 0),
+                hasWifi: document.querySelector('input[name="hasWifi"]:checked')?.value || "No",
+                monthlySpend: document.querySelector('input[name="monthlySpend"]:checked')?.value || "<500",
+                childOwnPhone: hasKids ? (document.querySelector('input[name="childOwnPhone"]:checked')?.value || "No") : "N/A",
+                childScreenTime: hasKids ? (document.querySelector('input[name="childScreenTime"]:checked')?.value || "N/A") : "N/A",
+                childPurposes: hasKids && childPurposes.length ? childPurposes.join(", ") : "None",
+                parentalControl: hasKids ? (document.querySelector('input[name="parentalControl"]:checked')?.value || "No") : "N/A",
+                childImpact: hasKids ? (document.querySelector('input[name="childImpact"]:checked')?.value || "No") : "N/A",
+                adultScreenTime: document.querySelector('input[name="adultScreenTime"]:checked')?.value || "Less than 2 hrs",
+                adultPurposes: adultPurposes.length ? adultPurposes.join(", ") : "None",
+                morningCheck: document.querySelector('input[name="morningCheck"]:checked')?.value || "No",
+                nightUsage: document.querySelector('input[name="nightUsage"]:checked')?.value || "Rarely/No",
+                mealUsage: document.querySelector('input[name="mealUsage"]:checked')?.value || "No",
+                familyImpact: document.querySelector('input[name="familyImpact"]:checked')?.value || "No",
+                symptoms: symptoms.length ? symptoms.join(", ") : "None",
+                noPhoneZone: document.querySelector('input[name="noPhoneZone"]:checked')?.value || "No",
+                counselingNeed: document.querySelector('input[name="counselingNeed"]:checked')?.value || "No",
+                pledgeTaken: document.querySelector('input[name="pledgeTaken"]:checked')?.value || "Yes",
+                remarks: document.getElementById("remarks").value.trim() || "-",
+                riskLevel: riskResult.level,
+                riskScore: riskResult.score
+            };
+
+            const btn = document.getElementById("submitBtn");
+            btn.disabled = true;
+            btn.textContent = "⏳ Saving...";
+
+            try {
+                if (navigator.onLine && db) {
+                    await db.ref(DB_NODE).push(entry);
+                    showToast("✅ Survey saved to Cloud!");
+                } else {
+                    pushOfflineQueue(entry);
+                    showToast("📶 Offline: Saved on phone. Will auto-sync online.");
+                }
+                resetHouseForm();
+            } catch (err) {
+                pushOfflineQueue(entry);
+                showToast("📶 Saved to offline queue!");
+                resetHouseForm();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Submit Survey`;
+            }
+        });
+
+        function resetHouseForm() {
+            ["houseNo", "headName", "phoneNo", "adultsCount", "childrenCount", "smartphonesCount", "otherDevicesCount", "remarks"].forEach(id => {
+                document.getElementById(id).value = "";
+            });
+            clearGPS();
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.querySelector('input[name="hasWifi"][value="No"]').checked = true;
+            document.querySelector('input[name="monthlySpend"][value="<500"]').checked = true;
+            document.querySelector('input[name="childOwnPhone"][value="No"]').checked = true;
+            document.querySelector('input[name="childScreenTime"][value="Less than 1 hr"]').checked = true;
+            document.querySelector('input[name="parentalControl"][value="No"]').checked = true;
+            document.querySelector('input[name="childImpact"][value="No"]').checked = true;
+            document.querySelector('input[name="adultScreenTime"][value="Less than 2 hrs"]').checked = true;
+            document.querySelector('input[name="morningCheck"][value="No"]').checked = true;
+            document.querySelector('input[name="nightUsage"][value="Rarely/No"]').checked = true;
+            document.querySelector('input[name="mealUsage"][value="No"]').checked = true;
+            document.querySelector('input[name="familyImpact"][value="No"]').checked = true;
+            document.querySelector('input[name="noPhoneZone"][value="No"]').checked = true;
+            document.querySelector('input[name="counselingNeed"][value="No"]').checked = true;
+            document.querySelector('input[name="pledgeTaken"][value="Yes"]').checked = true;
+            toggleChildrenPanel();
+            document.getElementById("mainScroll").scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function pushOfflineQueue(item) {
+            let q = [];
+            try {
+                q = JSON.parse(safeStorageGet(OFFLINE_KEY, "[]")) || [];
+            } catch (e) { q = []; }
+            q.push(item);
+            safeStorageSet(OFFLINE_KEY, JSON.stringify(q));
+            updateOfflineBanner();
+        }
+
+        function updateOfflineBanner() {
+            let q = [];
+            try {
+                q = JSON.parse(safeStorageGet(OFFLINE_KEY, "[]")) || [];
+            } catch (e) { q = []; }
+            const banner = document.getElementById("offlineBanner");
+            if (q.length > 0) {
+                banner.classList.remove("hidden");
+                document.getElementById("offlineBannerText").textContent = `Offline: ${q.length} entries pending sync`;
+            } else {
+                banner.classList.add("hidden");
+            }
+        }
+
+        async function syncOfflineQueue(silent = false) {
+            let q = [];
+            try {
+                q = JSON.parse(safeStorageGet(OFFLINE_KEY, "[]")) || [];
+            } catch (e) { q = []; }
+            if (q.length === 0) {
+                if (!silent) showToast("☁️ All data is already synced!");
+                return;
+            }
+            if (!navigator.onLine || !db) {
+                if (!silent) showToast("No internet connection available.");
+                return;
+            }
+            try {
+                for (const item of q) {
+                    await db.ref(DB_NODE).push(item);
+                }
+                safeStorageRemove(OFFLINE_KEY);
+                updateOfflineBanner();
+                showToast(`✅ Synced ${q.length} offline entries!`);
+            } catch (e) {
+                if (!silent) showToast("Sync failed. Please try again.");
+            }
+        }
+
+        // ==========================================
+        // 6. ANALYTICS ENGINE & SVG RADIAL GAUGE
+        // ==========================================
+        function updateDashboardAnalytics() {
+            const total = allSurveys.length;
+            const totalPeople = allSurveys.reduce((s, x) => s + (Number(x.adultsCount) || 0) + (Number(x.childrenCount) || 0), 0);
+            const pledges = allSurveys.filter(x => x.pledgeTaken === "Yes").length;
+            const lowRisk = allSurveys.filter(x => x.riskLevel === "Low Risk").length;
+            const modRisk = allSurveys.filter(x => x.riskLevel === "Moderate Risk").length;
+            const highRisk = allSurveys.filter(x => x.riskLevel === "High Risk").length;
+            const phones = allSurveys.reduce((s, x) => s + (Number(x.smartphonesCount) || 0), 0);
+            const highSpend = allSurveys.filter(x => x.monthlySpend === "1000+").length;
+            const counseling = allSurveys.filter(x => x.counselingNeed === "Interested" || x.counselingNeed === "Urgent").length;
+            const housesWithKids = allSurveys.filter(x => Number(x.childrenCount) > 0);
+            const childOwnPhone = housesWithKids.filter(x => x.childOwnPhone === "Yes").length;
+            const parentalCtrl = housesWithKids.filter(x => x.parentalControl === "Yes").length;
+            const avgScore = total > 0 ? (allSurveys.reduce((s, x) => s + (Number(x.riskScore) || 0), 0) / total).toFixed(1) : "0.0";
+
+            const pct = (count, denom = total) => denom > 0 ? Math.round((count / denom) * 100) : 0;
+
+            document.getElementById("dash-total-houses").textContent = total;
+            document.getElementById("dash-total-people").textContent = totalPeople;
+            document.getElementById("dash-pledges").textContent = pledges;
+            document.getElementById("dash-high-risk-pct").textContent = pct(highRisk) + "%";
+            document.getElementById("dash-avg-score").textContent = `Avg: ${avgScore} / 15`;
+            document.getElementById("gauge-center-num").textContent = total;
+
+            // Update SVG Donut Gauge Rings (Circumference = 2 * pi * 48 ≈ 301.6)
+            const C = 301.6;
+            const lowLen = total > 0 ? (lowRisk / total) * C : 0;
+            const modLen = total > 0 ? (modRisk / total) * C : 0;
+            const highLen = total > 0 ? (highRisk / total) * C : 0;
+
+            const ringLow = document.getElementById("ring-low");
+            const ringMod = document.getElementById("ring-mod");
+            const ringHigh = document.getElementById("ring-high");
+
+            ringLow.style.opacity = lowLen > 0 ? "1" : "0";
+            ringLow.setAttribute("stroke-dasharray", `${lowLen} ${C}`);
+            ringLow.setAttribute("stroke-dashoffset", "0");
+
+            ringMod.style.opacity = modLen > 0 ? "1" : "0";
+            ringMod.setAttribute("stroke-dasharray", `${modLen} ${C}`);
+            ringMod.setAttribute("stroke-dashoffset", `-${lowLen}`);
+
+            ringHigh.style.opacity = highLen > 0 ? "1" : "0";
+            ringHigh.setAttribute("stroke-dasharray", `${highLen} ${C}`);
+            ringHigh.setAttribute("stroke-dashoffset", `-${lowLen + modLen}`);
+
+            document.getElementById("cnt-low").textContent = lowRisk;
+            document.getElementById("cnt-mod").textContent = modRisk;
+            document.getElementById("cnt-high").textContent = highRisk;
+
+            // Bento KPIs
+            document.getElementById("dash-phones").textContent = phones;
+            document.getElementById("dash-phone-ratio").textContent = total > 0 ? `Avg ${(phones / total).toFixed(1)} / house` : "0 / house";
+            document.getElementById("dash-high-spend").textContent = pct(highSpend) + "%";
+            document.getElementById("dash-counseling").textContent = counseling;
+            document.getElementById("dash-child-phone").textContent = childOwnPhone;
+            document.getElementById("dash-parental-pct").textContent = `Parental Control: ${pct(parentalCtrl, housesWithKids.length)}%`;
+
+            document.getElementById("adm-houses").textContent = total;
+            document.getElementById("adm-high").textContent = `${highRisk} / ${counseling}`;
+
+            // Behavioral Progress Bars
+            const morningDaily = allSurveys.filter(x => x.morningCheck === "Daily").length;
+            const nightDaily = allSurveys.filter(x => x.nightUsage === "Daily").length;
+            const mealPhone = allSurveys.filter(x => x.mealUsage === "Yes").length;
+            const famDrop = allSurveys.filter(x => x.familyImpact === "Moderate" || x.familyImpact === "High").length;
+            const reelsHeavy = allSurveys.filter(x => (x.childPurposes || "").includes("Reels") || (x.adultPurposes || "").includes("Reels")).length;
+            const noPhoneZone = allSurveys.filter(x => x.noPhoneZone === "Yes").length;
+
+            const bars = [
+                { label: "Bedtime Phone Usage (Daily)", count: nightDaily, color: "#be123c" },
+                { label: "Morning Wake-up Phone Check (Daily)", count: morningDaily, color: "#7c3aed" },
+                { label: "Reels / Shorts Primary Usage", count: reelsHeavy, color: "#4338ca" },
+                { label: "Reduced Family Interaction", count: famDrop, color: "#ea580c" },
+                { label: "Screen Usage During Meals", count: mealPhone, color: "#f59e0b" },
+                { label: "Houses Practicing 'No-Phone Zone'", count: noPhoneZone, color: "#0d9488" }
+            ];
+
+            document.getElementById("analyticsBars").innerHTML = bars.map(b => {
+                const p = pct(b.count);
+                return `
+                    <div class="metric-bar-row">
+                        <div class="metric-bar-top">
+                            <span>${b.label}</span>
+                            <span>${b.count} (${p}%)</span>
+                        </div>
+                        <div class="metric-track">
+                            <div class="metric-fill" style="width:${p}%; background:${b.color};"></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Auto-Generated Insights
+            const insightsBox = document.getElementById("liveInsightsList");
+            if (total === 0) {
+                insightsBox.innerHTML = `
+                    <div class="insight-card-row">
+                        <span class="insight-glyph" style="background:var(--indigo-soft); color:var(--indigo-primary);">i</span>
+                        <span>Key analytical insights will appear here automatically as household surveys are submitted.</span>
+                    </div>`;
+            } else {
+                const items = [];
+                if (highRisk > 0) {
+                    items.push({ bg: "var(--crimson-soft)", col: "var(--crimson-primary)", icon: "!", text: `<strong>${pct(highRisk)}% (${highRisk} houses)</strong> fall under <strong>High Risk</strong>; <strong>${counseling} houses</strong> have requested counseling support.` });
+                }
+                if (housesWithKids.length > 0) {
+                    const noCtrlPct = 100 - pct(parentalCtrl, housesWithKids.length);
+                    items.push({ bg: "var(--coral-soft)", col: "var(--coral-primary)", icon: "👶", text: `<strong>${noCtrlPct}%</strong> of households with children do not use Parental Controls. <strong>${childOwnPhone}</strong> houses have children owning personal phones.` });
+                }
+                if (nightDaily > 0 || morningDaily > 0) {
+                    items.push({ bg: "var(--violet-soft)", col: "var(--violet-accent)", icon: "🌙", text: `<strong>${pct(nightDaily)}%</strong> report daily bedtime screen use and <strong>${pct(morningDaily)}%</strong> check phones immediately after waking up.` });
+                }
+                items.push({ bg: "var(--teal-soft)", col: "#0f766e", icon: "✓", text: `<strong>${pledges} families (${pct(pledges)}%)</strong> have taken the Digital De-addiction Pledge.` });
+
+                insightsBox.innerHTML = items.map(it => `
+                    <div class="insight-card-row">
+                        <span class="insight-glyph" style="background:${it.bg}; color:${it.col};">${it.icon}</span>
+                        <span>${it.text}</span>
+                    </div>
+                `).join("");
+            }
+
+            // Ward-Wise Coverage
+            const wardCounts = {};
+            allSurveys.forEach(s => {
+                const w = s.wardNo ? `Ward ${s.wardNo.replace(/^ward\s*/i, "")}` : "Other";
+                wardCounts[w] = (wardCounts[w] || 0) + 1;
+            });
+            const wardKeys = Object.keys(wardCounts).sort();
+            document.getElementById("wardProgressGrid").innerHTML = wardKeys.length === 0
+                ? `<div style="grid-column:span 2; font-size:12px; color:var(--ink-muted); text-align:center; padding:8px;">No ward entries recorded yet.</div>`
+                : wardKeys.map(w => `
+                    <div class="ward-pill-card">
+                        <span style="color:var(--ink-body);">${esc(w)}</span>
+                        <span style="background:var(--indigo-soft); color:var(--indigo-primary); padding:3px 10px; border-radius:99px; font-weight:900;">${wardCounts[w]}</span>
+                    </div>
+                `).join("");
+        }
+
+        function copyWhatsAppSummary() {
+            const total = allSurveys.length;
+            const totalPeople = allSurveys.reduce((s, x) => s + (Number(x.adultsCount) || 0) + (Number(x.childrenCount) || 0), 0);
+            const highRisk = allSurveys.filter(x => x.riskLevel === "High Risk").length;
+            const counseling = allSurveys.filter(x => x.counselingNeed === "Interested" || x.counselingNeed === "Urgent").length;
+            const pledges = allSurveys.filter(x => x.pledgeTaken === "Yes").length;
+            const phones = allSurveys.reduce((s, x) => s + (Number(x.smartphonesCount) || 0), 0);
+
+            const summary = `*NSS Units 30 & 63 — MG College Iritty*\n` +
+                `📱 *Digital De-addiction Survey Update*\n` +
+                `--------------------------\n` +
+                `🏠 Houses Surveyed: *${total}*\n` +
+                `👥 Total Members: *${totalPeople}*\n` +
+                `📲 Smartphones: *${phones}*\n` +
+                `⚠️ High Risk Houses: *${highRisk}*\n` +
+                `🩺 Counseling Needed: *${counseling}*\n` +
+                `🤝 Digital Pledges: *${pledges}*\n` +
+                `--------------------------\n` +
+                `_Not Me But You • NSS Units 30 & 63_`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(summary)
+                    .then(() => showToast("📋 WhatsApp summary copied!"))
+                    .catch(() => fallbackCopyText(summary));
+            } else {
+                fallbackCopyText(summary);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast("📋 WhatsApp summary copied!");
+            } catch (e) {
+                showToast("Unable to copy summary.");
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ==========================================
+        // 7. ADMIN TABLE, DELETE & CSV EXPORT
+        // ==========================================
+        function renderAdminTable() {
+            const tbody = document.getElementById("adminTableBody");
+            const q = (document.getElementById("adminSearch")?.value || "").toLowerCase();
+
+            const list = allSurveys.filter(s =>
+                (s.wardNo || "").toLowerCase().includes(q) ||
+                (s.houseNo || "").toLowerCase().includes(q) ||
+                (s.headName || "").toLowerCase().includes(q) ||
+                (s.volunteerName || "").toLowerCase().includes(q)
+            );
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:20px; color:var(--ink-muted);">No records found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map((s, i) => {
+                const cls = s.riskLevel === "High Risk" ? "tag-high" : (s.riskLevel === "Moderate Risk" ? "tag-mod" : "tag-low");
+                const cBadge = s.counselingNeed === "Urgent" ? "🔴 Urgent" : (s.counselingNeed === "Interested" ? "🟡 Yes" : "—");
+                const gpsHtml = (s.gpsCoords && s.gpsCoords !== "-")
+                    ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(s.gpsCoords)}" target="_blank" rel="noopener noreferrer" class="map-anchor">📍 Map</a>`
+                    : "—";
+                return `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td><strong>${esc(s.wardNo)}</strong><br><small style="color:var(--ink-muted)">${esc(s.houseNo)}</small></td>
+                        <td>${esc(s.headName)}<br><small style="color:var(--ink-muted)">${esc(s.phoneNo)}</small></td>
+                        <td>📱 ${s.smartphonesCount} | 📺 ${s.otherDevicesCount || 0}</td>
+                        <td><span class="risk-tag ${cls}" style="font-size:10.5px; padding:3px 9px;">${esc(s.riskLevel)}</span></td>
+                        <td style="font-weight:700; font-size:11.5px;">${cBadge}</td>
+                        <td>${gpsHtml}</td>
+                        <td>${esc(s.volunteerName)}</td>
+                        <td class="no-print">
+                            <button type="button" class="btn-del-pill" onclick="promptDelete('${s.firebaseKey}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function promptDelete(key) {
+            pendingDeleteKey = key;
+            document.getElementById("deleteModal").classList.remove("hidden");
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteKey = null;
+            document.getElementById("deleteModal").classList.add("hidden");
+        }
+
+        async function confirmDeleteEntry() {
+            if (!pendingDeleteKey || !db) return;
+            try {
+                await db.ref(`${DB_NODE}/${pendingDeleteKey}`).remove();
+                showToast("🗑️ Entry deleted.");
+            } catch (e) {
+                showToast("Failed to delete entry.");
+            } finally {
+                closeDeleteModal();
+            }
+        }
+
+        function exportToCSV() {
+            if (allSurveys.length === 0) {
+                showToast("No data available to export.");
+                return;
+            }
+            const headers = [
+                "Date", "Volunteer", "Unit", "Ward", "House", "Head of Family", "Phone",
+                "Adults", "Children", "Smartphones", "TV/Laptop", "Wi-Fi", "Monthly Spend",
+                "Child Own Phone", "Child Screen Time", "Child Usage", "Parental Control", "Child Study/Play Impact",
+                "Adult Screen Time", "Adult Usage", "Morning Phone Check", "Night Usage", "Meal Usage", "Family Time Impact",
+                "Symptoms", "No-Phone Zone", "Counseling Need", "Pledge Taken", "Risk Level", "Risk Score", "GPS", "GPS Accuracy", "Remarks"
+            ];
+            const rows = allSurveys.map(s => [
+                s.dateStr, s.volunteerName, s.unitGroup, s.wardNo, s.houseNo, s.headName, s.phoneNo,
+                s.adultsCount, s.childrenCount, s.smartphonesCount, s.otherDevicesCount, s.hasWifi, s.monthlySpend,
+                s.childOwnPhone, s.childScreenTime, s.childPurposes, s.parentalControl, s.childImpact,
+                s.adultScreenTime, s.adultPurposes, s.morningCheck, s.nightUsage, s.mealUsage, s.familyImpact,
+                s.symptoms, s.noPhoneZone, s.counselingNeed, s.pledgeTaken, s.riskLevel, s.riskScore, s.gpsCoords, s.gpsAccuracy, s.remarks
+            ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+
+            const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `NSS_3063_Digital_Deaddiction_Survey_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("📥 CSV file downloaded!");
+        }
+
+        function esc(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+    </script>
+</body>
+</html>
